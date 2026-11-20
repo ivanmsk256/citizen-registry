@@ -1,0 +1,127 @@
+/* У Pagination нет семантического места для блока total. Переопределение держать локальным. */
+
+.filtersPanel {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+}
+.registryTable {
+  overflow: hidden;
+}
+.tableToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 16px;
+}
+.tableToolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.tableHint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+/* Применённые условия — pill-чипы (без снятия по одному: это была бы новая функция). */
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 24px 16px;
+}
+.activeFilters .filterTag {
+  margin: 0;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: normal;
+  word-break: break-word;
+}
+.registryTable .headerCell {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Ant Design убирает outline у сортируемого заголовка более специфичным
+   правилом — возвращаем видимый фокус. */
+.registryTable .headerCell:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: -2px;
+}
+.registryTable .bodyCell {
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Моноширинные цифры только у дат: в Inter они растягивают дефисы в тексте. */
+.dateCell {
+  font-variant-numeric: tabular-nums;
+}
+.registryTable .bodyRow:last-child > .bodyCell {
+  border-bottom: 1px solid var(--divider);
+}
+.registryTable .pagination {
+  padding: 4px 24px 8px;
+}
+.pagination :global(.ant-pagination-total-text) {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.personCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.personLink {
+  color: var(--text);
+  font-weight: 600;
+}
+.personLink:hover {
+  color: var(--primary-text);
+  text-decoration: underline;
+}
+.personMeta {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.emptyDescription {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+@media (max-width: 1050px) {
+  .tableHint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .filtersPanel {
+    padding: 16px;
+  }
+  .tableToolbar {
+    padding: 16px;
+  }
+  .activeFilters {
+    padding-inline: 16px;
+  }
+  .registryTable .pagination {
+    padding-inline: 12px;
+  }
+  .pagination :global(.ant-pagination-total-text) {
+    width: 100%;
+    text-align: left;
+  }
+}

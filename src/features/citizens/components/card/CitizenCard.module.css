@@ -1,0 +1,104 @@
+.profileSummary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+.profileName {
+  flex: 1;
+  min-width: 0;
+}
+.profileName h1 {
+  overflow-wrap: break-word;
+}
+.profileFacts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.profileFacts > span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--text-tertiary);
+}
+/* Тихая пара подпись/значение справа. */
+.profileRegistration {
+  flex-shrink: 0;
+  margin: 0;
+  text-align: right;
+}
+.profileRegistration dt {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.profileRegistration dd {
+  margin: 4px 0 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.profileDetails {
+  margin-top: 20px;
+  padding: 0 24px 24px;
+  transition: border-color var(--transition-fast);
+}
+/* Открытый редактор (единственная форма внутри) выделяет карточку раздела. */
+.profileDetails:has(form) {
+  border-color: var(--primary);
+}
+.profileDetails .tabsHeader {
+  margin: 0 -24px;
+  padding: 0 24px;
+}
+.profileDetails .tab {
+  padding-block: 16px;
+  font-weight: 500;
+}
+.tabCount {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .profileSummary {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+  }
+  .profileName h1 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .profileRegistration {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+    text-align: left;
+  }
+  .profileRegistration dd {
+    margin: 0;
+  }
+  .profileDetails {
+    padding-inline: 16px;
+  }
+  .profileDetails .tabsHeader {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}

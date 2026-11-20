@@ -1,0 +1,167 @@
+.appShell {
+  min-height: 100vh;
+}
+
+/* Светлый сайдбар на цвете холста: структуру задают белые карточки страницы. */
+.sidebar {
+  width: 232px;
+  height: 100vh;
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 20px;
+  background: var(--bg-canvas);
+  z-index: 20;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+.brand:hover {
+  color: var(--text);
+}
+.brandSymbol {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  gap: 3px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.brandSymbol i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--surface);
+}
+.brandSymbol i:nth-child(2) {
+  opacity: 0.55;
+}
+.brandText {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+
+.mainNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mainNav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+.mainNav a:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.mainNav a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.navIcon {
+  font-size: 18px;
+}
+
+.workspace {
+  margin-left: 232px;
+  min-height: 100vh;
+}
+.mainContent {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 32px 40px 8px;
+}
+.mainContent:focus {
+  outline: none;
+}
+
+.skipLink {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 2000;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.skipLink:focus {
+  top: 12px;
+}
+
+/* Узкая ширина: сайдбар уходит в Drawer, остаётся минимальная строка с кнопкой меню. */
+.mobileBar {
+  display: none;
+}
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px !important;
+  background: var(--bg-canvas);
+}
+.drawerBody .brand {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 208px;
+  }
+  .workspace {
+    margin-left: 208px;
+  }
+  .mainContent {
+    padding-right: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .sidebar {
+    display: none;
+  }
+  .workspace {
+    margin-left: 0;
+  }
+  .mobileBar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 16px 0 8px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobileBar .brand {
+    margin: 0;
+    padding: 0;
+  }
+  .mobileMenuButton {
+    width: 40px;
+    height: 40px;
+  }
+  .mainContent {
+    padding: 20px 16px 32px;
+  }
+}

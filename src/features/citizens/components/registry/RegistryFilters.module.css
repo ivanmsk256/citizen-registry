@@ -1,0 +1,72 @@
+.registryFilters {
+  display: grid;
+  grid-template-columns:
+    minmax(200px, 1.4fr) minmax(140px, 1fr) minmax(160px, 1fr)
+    minmax(140px, 0.9fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+.registryFilters :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+/* Подписи полей тёмные и плотные: в тулбаре они главный ориентир. */
+.registryFilters :global(.ant-form-item-label) {
+  padding-bottom: 6px;
+}
+.registryFilters :global(.ant-form-item-label > label) {
+  height: auto;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+.control {
+  width: 100%;
+  font-size: 14px;
+}
+.searchPrefix {
+  margin-right: 8px;
+  color: var(--text-tertiary);
+}
+.filterActions {
+  display: flex;
+  gap: 8px;
+}
+.filterActions .action {
+  min-width: 96px;
+}
+@media (max-width: 1250px) {
+  .registryFilters {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+  .filterActions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 760px) {
+  .registryFilters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .searchFilter {
+    grid-column: 1 / -1;
+  }
+  .filterActions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .registryFilters {
+    grid-template-columns: 1fr;
+  }
+  .searchFilter {
+    grid-column: auto;
+  }
+  .filterActions {
+    grid-column: auto;
+  }
+  .filterActions .action {
+    flex: 1;
+  }
+}

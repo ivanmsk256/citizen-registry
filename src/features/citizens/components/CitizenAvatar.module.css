@@ -1,0 +1,22 @@
+/* Один тон для всех инициалов: цвет не несёт смысла и не должен его изображать. */
+.avatar {
+  flex-shrink: 0;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+.personAvatar {
+  font-size: 13px !important;
+}
+.profileAvatar {
+  border-radius: 16px;
+  font-size: 25px;
+}
+@media (max-width: 760px) {
+  .profileAvatar {
+    width: 53px !important;
+    height: 53px !important;
+    line-height: 53px !important;
+    font-size: 19px !important;
+  }
+}

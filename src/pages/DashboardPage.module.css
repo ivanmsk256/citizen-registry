@@ -1,0 +1,69 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.statCard {
+  padding: 20px 24px;
+}
+.statTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Иконки всех показателей одного тона: цвет несут только статусы и данные. */
+.metricIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.statValue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 16px 0 4px;
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+}
+.metricUnit {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+}
+.statCaption {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1050px) {
+  .statsGrid {
+    gap: 16px;
+  }
+  .statCard {
+    padding: 16px 20px;
+  }
+  .statValue {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+@media (max-width: 760px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
