@@ -55,7 +55,15 @@ export function Layout() {
 
   return (
     <div className={styles.appShell}>
-      <a href="#main-content" className={styles.skipLink}>
+      <a
+        href="#main-content"
+        className={styles.skipLink}
+        onClick={(event) => {
+          if (import.meta.env.MODE !== "pages") return;
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
         Перейти к содержимому
       </a>
       <header className={styles.mobileBar}>

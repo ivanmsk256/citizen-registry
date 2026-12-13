@@ -1,5 +1,10 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter, Link, Navigate } from "react-router-dom";
+import {
+  createBrowserRouter,
+  createHashRouter,
+  Link,
+  Navigate,
+} from "react-router-dom";
 import { Result } from "antd";
 import { Layout } from "./Layout";
 import { LoadingState } from "../shared/ui/ScreenState";
@@ -9,14 +14,17 @@ const RegistryPage = lazy(() => import("../pages/RegistryPage"));
 const CitizenPage = lazy(() => import("../pages/CitizenPage"));
 
 // Создаётся один раз: данными API владеет Query, навигацией и блокировками — Router.
-export const router = createBrowserRouter([
+// На GitHub Pages у вложенных страниц нет серверной переадресации на index.html.
+const createRouter =
+  import.meta.env.MODE === "pages" ? createHashRouter : createBrowserRouter;
+export const router = createRouter([
   {
     element: <Layout />,
     errorElement: (
       <Result
         status="error"
         title="Не удалось открыть страницу"
-        extra={<a href="/citizens">Вернуться к реестру</a>}
+        extra={<Link to="/citizens">Вернуться к реестру</Link>}
       />
     ),
     children: [
